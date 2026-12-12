@@ -1,212 +1,125 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Integrations from '../components/Integrations.astro';
+
+const services = [
+	{
+		name: 'Internal Tools',
+		description: 'Replace shared spreadsheets with dashboards, inventory systems, and admin panels built around your team’s daily work.',
+		examples: ['Data entry automation', 'Legacy modernization', 'React and Node.js'],
+	},
+	{
+		name: 'Custom Applications',
+		description: 'When off-the-shelf software falls short, we build applications that fit your workflows and connect to your existing systems.',
+		examples: ['Web platforms', 'API integration', 'SaaS products'],
+	},
+];
 ---
 
-<Layout 
-	title="Custom Software Development & Process Automation | Donut Cove Consulting" 
+<Layout
+	title="Custom Software Development & Process Automation | Donut Cove Consulting"
 	description="Custom software development and business process automation for growing companies. We build internal tools, custom applications, and automated workflows that save time and reduce errors."
 >
-	<!-- Hero Section with Organic Blobs -->
-	<section class="relative pt-20 md:pt-32 pb-32 md:pb-48 overflow-hidden">
-		<!-- Organic Background Blobs -->
-		<div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
-			<div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-coral-light/20 rounded-full blur-[100px] animate-pulse"></div>
-			<div class="absolute bottom-[10%] right-[-5%] w-[400px] h-[400px] bg-indigo/20 rounded-full blur-[80px] animate-pulse" style="animation-delay: 2s;"></div>
-		</div>
-
-		<div class="max-w-4xl relative z-10">
-			<h1 class="font-display font-black text-6xl md:text-8xl tracking-tight leading-[0.95] text-ink dark:text-ink-dark mb-8 drop-shadow-sm">
-				Software<br />
-				Solutions<br />
-				<span class="text-coral-vibrant italic">That Save Time.</span>
-			</h1>
-			<p class="text-xl md:text-2xl text-ink/80 dark:text-ink-dark/80 max-w-2xl leading-relaxed font-medium">
-				We build custom software that automates repetitive work and connects your existing tools. 
-				Stop wasting time on manual tasks. Start focusing on what actually moves your business forward.
-			</p>
-			
-			<div class="flex flex-wrap gap-4 mt-12">
-				<a href="/contact" class="bg-coral-vibrant text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-coral hover:-translate-y-1 transition-all duration-300 shadow-lg shadow-coral/20">
-					Start Project
-				</a>
-				<a href="/case-studies" class="bg-white dark:bg-white/10 border-2 border-coral/30 text-ink dark:text-ink-dark px-8 py-4 rounded-full font-bold text-lg hover:border-coral hover:bg-coral/5 transition-all duration-300">
-					See Our Results
-				</a>
-			</div>
-		</div>
-		
-		<!-- Integration Logos Strip - Full Width to Match Content Below -->
-		<div class="max-w-7xl mx-auto w-full relative z-10 mt-16 pt-8 border-t border-ink/10 dark:border-ink-dark/10">
-			<p class="text-sm font-bold uppercase tracking-widest text-ink/40 mb-4">We Integrate With</p>
-			<div class="overflow-hidden w-full">
-				<div class="flex gap-8 text-ink/50 font-display text-xl font-bold grayscale hover:grayscale-0 transition-all duration-500 integration-carousel">
-						<span class="whitespace-nowrap">Stripe</span>
-						<span class="whitespace-nowrap">QuickBooks</span>
-						<span class="whitespace-nowrap">Shopify</span>
-						<span class="whitespace-nowrap">Slack</span>
-						<span class="whitespace-nowrap">Excel</span>
-						<span class="whitespace-nowrap">Salesforce</span>
-						<span class="whitespace-nowrap">HubSpot</span>
-						<span class="whitespace-nowrap">Zapier</span>
-						<span class="whitespace-nowrap">Airtable</span>
-						<span class="whitespace-nowrap">Notion</span>
-						<span class="whitespace-nowrap">Google Workspace</span>
-						<span class="whitespace-nowrap">Microsoft 365</span>
-						<span class="whitespace-nowrap">AWS</span>
-						<span class="whitespace-nowrap">Azure</span>
-						<span class="whitespace-nowrap">PostgreSQL</span>
-						<span class="whitespace-nowrap">MongoDB</span>
-						<span class="whitespace-nowrap">GitHub</span>
-						<span class="whitespace-nowrap">Jira</span>
-						<span class="whitespace-nowrap">Asana</span>
-						<span class="whitespace-nowrap">Stripe</span>
-						<span class="whitespace-nowrap">QuickBooks</span>
-						<span class="whitespace-nowrap">Shopify</span>
-						<span class="whitespace-nowrap">Slack</span>
-						<span class="whitespace-nowrap">Excel</span>
-						<span class="whitespace-nowrap">Salesforce</span>
-						<span class="whitespace-nowrap">HubSpot</span>
-						<span class="whitespace-nowrap">Zapier</span>
-						<span class="whitespace-nowrap">Airtable</span>
-						<span class="whitespace-nowrap">Notion</span>
-						<span class="whitespace-nowrap">Google Workspace</span>
-						<span class="whitespace-nowrap">Microsoft 365</span>
-						<span class="whitespace-nowrap">AWS</span>
-						<span class="whitespace-nowrap">Azure</span>
-						<span class="whitespace-nowrap">PostgreSQL</span>
-						<span class="whitespace-nowrap">MongoDB</span>
-						<span class="whitespace-nowrap">GitHub</span>
-						<span class="whitespace-nowrap">Jira</span>
-						<span class="whitespace-nowrap">Asana</span>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- Pain Section: Where are you losing money? -->
-	<section class="py-24 relative">
-		<div class="bg-white dark:bg-white/5 rounded-[3rem] p-12 md:p-16 shadow-xl shadow-indigo/5 border border-indigo/10">
-			<h2 class="font-display font-bold text-4xl mb-16 text-center text-ink dark:text-ink-dark">
-				Where are you <span class="text-coral-vibrant italic">losing money?</span>
-			</h2>
-			
-			<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-				<div class="space-y-4 text-center group">
-					<div class="w-16 h-16 mx-auto bg-coral-light/20 rounded-2xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-300">📉</div>
-					<h3 class="font-display font-bold text-2xl text-ink dark:text-ink-dark">Manual Entry Hell</h3>
-					<p class="text-ink/70 dark:text-ink-dark/70 leading-relaxed">
-						Copy-pasting data between Excel and your CRM? It's slow, error-prone, and costs you hours every week. We automate these repetitive tasks so your team can focus on actual work.
-					</p>
-				</div>
-				
-				<div class="space-y-4 text-center group">
-					<div class="w-16 h-16 mx-auto bg-indigo/20 rounded-2xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-300">🕸️</div>
-					<h3 class="font-display font-bold text-2xl text-ink dark:text-ink-dark">Broken Workflows</h3>
-					<p class="text-ink/70 dark:text-ink-dark/70 leading-relaxed">
-						Chasing emails for approvals? Losing track of inventory? Missing deadlines because information gets stuck? We build systems that handle these workflows automatically.
-					</p>
-				</div>
-				
-				<div class="space-y-4 text-center group">
-					<div class="w-16 h-16 mx-auto bg-sunflower/20 rounded-2xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-300">🐢</div>
-					<h3 class="font-display font-bold text-2xl text-ink dark:text-ink-dark">Legacy Slowdowns</h3>
-					<p class="text-ink/70 dark:text-ink-dark/70 leading-relaxed">
-						Waiting for old software to load? Dealing with systems that crash? We modernize legacy tools into fast, reliable web-based platforms your team will actually want to use.
-					</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- Services Grid -->
-	<section class="py-24">
-		<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
-			<h2 class="font-display font-black text-5xl md:text-7xl tracking-tight leading-[0.95] text-ink dark:text-ink-dark">
-				Core<br />
-				<span class="text-coral-vibrant italic">Services</span>
-			</h2>
-			<a href="/services" class="hidden md:inline-block font-mono text-sm uppercase tracking-widest text-indigo font-bold hover:text-indigo-dark transition-colors">
-				View All →
+	<section class="hero text-center">
+		<h1>Software Solutions <em>That Save Time.</em></h1>
+		<p class="mx-auto">
+			We build custom software that automates repetitive work and connects your existing tools.
+			Give your team more time for the work only they can do.
+		</p>
+		<div class="flex flex-wrap justify-center gap-2 sm:gap-4">
+			<a href="/contact" class="button">
+				Start Project
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+					<path d="M3 12H21M14 5L21 12L14 19" />
+				</svg>
 			</a>
+			<a href="/case-studies" class="button secondary">See Our Results</a>
 		</div>
-		
-		<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-			<!-- Service 1 -->
-			<div class="bg-white dark:bg-white/5 p-10 rounded-[2rem] hover:shadow-xl hover:shadow-coral/10 hover:-translate-y-2 transition-all duration-300 border border-transparent hover:border-coral/20 group">
-				<h3 class="font-display font-bold text-3xl mb-4 group-hover:text-coral-vibrant transition-colors">Internal Tools</h3>
-				<p class="text-ink/70 dark:text-ink-dark/70 mb-8 leading-relaxed text-lg">
-					Custom dashboards, inventory systems, and admin panels built specifically for your business. We replace spreadsheets with proper databases and interfaces that your team will actually use.
-				</p>
-				<ul class="space-y-3 font-medium text-ink/60 dark:text-ink-dark/60">
-					<li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-coral"></span> Data Entry Automation</li>
-					<li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-coral"></span> Legacy Modernization</li>
-					<li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-coral"></span> React / Node.js</li>
-				</ul>
-			</div>
-			
-			<!-- Service 2 -->
-			<div class="bg-white dark:bg-white/5 p-10 rounded-[2rem] hover:shadow-xl hover:shadow-indigo/10 hover:-translate-y-2 transition-all duration-300 border border-transparent hover:border-indigo/20 group">
-				<h3 class="font-display font-bold text-3xl mb-4 group-hover:text-indigo transition-colors">Custom Applications</h3>
-				<p class="text-ink/70 dark:text-ink-dark/70 mb-8 leading-relaxed text-lg">
-					Software built specifically for how your business works. When off-the-shelf solutions don't fit, we build custom applications that match your workflows and scale with your growth.
-				</p>
-				<ul class="space-y-3 font-medium text-ink/60 dark:text-ink-dark/60">
-					<li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-indigo"></span> Web Platforms</li>
-					<li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-indigo"></span> API Integration</li>
-					<li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-indigo"></span> SaaS Products</li>
-				</ul>
-			</div>
-		</div>
-
-        <!-- Case Study Teaser -->
-        <div class="mt-12 p-10 bg-gradient-to-br from-coral-vibrant to-coral rounded-[2rem] text-white shadow-xl shadow-coral/20 relative overflow-hidden group">
-			<div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:scale-110 transition-transform duration-700"></div>
-            <div class="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between relative z-10">
-                <div>
-                    <span class="font-mono text-xs uppercase tracking-widest text-white/60">Featured Case Study</span>
-                    <h4 class="font-display font-black text-4xl md:text-5xl tracking-tight leading-[0.95] mt-2">Logistics<br /><span class="italic">Automation</span></h4>
-                    <p class="text-white/80 mt-2 text-lg">Saved 20 hours per week by replacing Excel workflows with a custom Node.js application. <a href="/case-studies" class="underline hover:no-underline">See more results</a>.</p>
-                </div>
-                <a href="/case-studies" class="bg-white text-coral-vibrant font-bold px-8 py-4 rounded-full hover:bg-coral-vibrant hover:text-white transition-colors duration-300 shadow-lg">Read Case Study</a>
-            </div>
-        </div>
 	</section>
 
-	<!-- CTA -->
-	<section class="py-32 text-center">
-		<h2 class="font-display font-black text-5xl md:text-7xl mb-8 tracking-tighter text-ink dark:text-ink-dark">
-			Ready to <span class="text-indigo italic">build?</span>
-		</h2>
-		<a href="/contact" class="inline-block bg-coral-vibrant text-white px-12 py-6 rounded-full font-bold text-2xl hover:bg-coral hover:scale-105 transition-all duration-300 shadow-xl shadow-coral/30">
-			Let's Talk
-		</a>
+	<section class="panel text-center">
+		<h2>Where are you <em>losing money?</em></h2>
+		<div class="issues grid md:grid-cols-3 gap-9 mt-9 sm:mt-12">
+			<div>
+				<svg viewBox="0 0 100 100" aria-hidden="true">
+					<circle cx="50" cy="50" r="48" fill="#ffccab" />
+					<path fill="white" d="M22 26h36v48H22Z" />
+					<path fill="#ff8353" d="M38 18h38v48H38Z" />
+					<path d="M47 31h19M47 41h19M47 51h10" />
+				</svg>
+				<h3>Manual entry</h3>
+				<p>Still copying data from Excel into your CRM? We can keep both in sync automatically.</p>
+			</div>
+			<div>
+				<svg viewBox="0 0 100 100" aria-hidden="true">
+					<circle cx="50" cy="50" r="48" fill="#dce0ff" />
+					<path d="M23 30H64Q85 30 85 49T64 68H24M35 57L23 68l12 11" />
+					<circle cx="25" cy="30" r="11" fill="#ff7849" />
+					<circle cx="64" cy="68" r="10" fill="white" />
+				</svg>
+				<h3>Broken workflows</h3>
+				<p>When approvals get lost in email, we route each request to the right person and track the reply.</p>
+			</div>
+			<div>
+				<svg viewBox="0 0 100 100" aria-hidden="true">
+					<circle cx="50" cy="50" r="48" fill="#ffe4a3" />
+					<path fill="white" d="M21 70a32 32 0 1 1 58 0Z" />
+					<path d="M28 52h5m34 0h5M50 32v5" />
+					<path fill="#ff7849" d="M44 59L65 39 56 65Z" />
+					<circle cx="49" cy="62" r="6" fill="#ff7849" />
+				</svg>
+				<h3>Slow software</h3>
+				<p>We modernize the tools your team relies on so everyday tasks take fewer clicks.</p>
+			</div>
+		</div>
+	</section>
+
+	<Integrations />
+
+	<section class="mt-16 md:mt-24">
+		<div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+			<h2>Core services</h2>
+			<a class="font-bold underline underline-offset-4 hover:text-[#b8360c]" href="/services">View all services →</a>
+		</div>
+		<div class="grid md:grid-cols-2 gap-6">
+			{services.map(service => (
+				<div class="panel">
+					<h3>{service.name}</h3>
+					<p>{service.description}</p>
+					<ul class="mt-6 space-y-2 list-disc pl-5 marker:text-[#e74813] font-medium">
+						{service.examples.map(example => <li>{example}</li>)}
+					</ul>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<section class="panel featured flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mt-6">
+		<div>
+			<p class="eyebrow">Featured case study</p>
+			<h2 class="my-4">Gracelyn Group</h2>
+			<p class="max-w-2xl">Gracelyn Group processed incident reports 80% faster after we automated data capture without changing how staff submit reports.</p>
+		</div>
+		<a class="button secondary" href="/case-studies">Read Case Study</a>
+	</section>
+
+	<section class="closing section-gap">
+		<h2>Ready to build?</h2>
+		<a href="/contact" class="button">Let's Talk</a>
 	</section>
 </Layout>
 
 <style>
-	.integration-carousel {
-		animation: scroll 60s linear infinite;
-		display: inline-flex;
-		will-change: transform;
+	.issues svg {
+		width: clamp(4rem, 6vw, 5.5rem);
+		margin: 0 auto 1rem;
+		stroke: #172744;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 4;
+		fill: none;
 	}
-	
-	@keyframes scroll {
-		from {
-			transform: translateX(0);
-		}
-		to {
-			transform: translateX(-50%);
-		}
-	}
-	
-	.integration-carousel:hover {
-		animation-play-state: paused;
-	}
-	
-	@supports (-moz-appearance: none) {
-		.integration-carousel {
-			transform: translateZ(0);
-		}
-	}
+	.issues svg > circle:first-child { stroke: none; }
+	.featured { background: #ffdfcb; }
+	.featured .eyebrow { color: #853510; }
 </style>

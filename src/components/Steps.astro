@@ -1,0 +1,15 @@
+---
+interface Props {
+	steps: { title: string; detail: string }[];
+}
+const { steps } = Astro.props;
+---
+<ol class="panel grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+	{steps.map(({title, detail}, index) => (
+		<li>
+			<span class="inline-grid place-items-center w-14 h-14 mb-5 rounded-full bg-[#ffdfca] text-[#ab340c] font-display text-2xl font-bold italic" aria-hidden="true">{index + 1}</span>
+			<h3>{title}</h3>
+			<p>{detail}</p>
+		</li>
+	))}
+</ol>

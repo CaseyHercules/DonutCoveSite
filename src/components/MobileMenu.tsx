@@ -1,22 +1,17 @@
 import { useState, useEffect } from 'preact/hooks';
+import { links } from './links';
 
-const menuLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/services', label: 'Services' },
-  { href: '/case-studies', label: 'Testimonials' },
-  { href: '/contact', label: 'Contact' },
-];
+const menuLinks = [...links, { href: '/contact', label: 'Contact' }];
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const [currentPath, setCurrentPath] = useState('/');
 
   useEffect(() => {
-    setCurrentPath(window.location.pathname);
+    setCurrentPath(window.location.pathname.replace(/\/$/, '') || '/');
     
     const updatePath = () => {
-      setCurrentPath(window.location.pathname);
+      setCurrentPath(window.location.pathname.replace(/\/$/, '') || '/');
     };
     
     window.addEventListener('popstate', updatePath);
@@ -191,13 +186,14 @@ export default function MobileMenu() {
               <a
                 key={link.href}
                 href={link.href}
+                aria-current={isActive ? 'page' : undefined}
                 onClick={handleLinkClick}
                 class={`mobile-menu-link text-lg font-display font-semibold py-2 px-3 -mx-3 relative ${
                   isContact
-                    ? 'text-coral-vibrant'
+                    ? 'text-[#b8360c]'
                     : isActive
-                    ? 'text-coral-vibrant'
-                    : 'text-slate-900 hover:text-coral-vibrant'
+                    ? 'text-[#b8360c]'
+                    : 'text-slate-900 hover:text-[#b8360c]'
                 } ${isActive ? 'active' : ''}`}
                 style={{
                   transitionDelay: isOpen ? `${index * 50}ms` : '0ms'
@@ -205,7 +201,7 @@ export default function MobileMenu() {
               >
                 {link.label}
                 {isContact && (
-                  <span class="absolute bottom-0 right-3 w-[calc(100%-1.5rem)] h-0.5 bg-coral-vibrant"></span>
+                  <span class="absolute bottom-0 right-3 w-[calc(100%-1.5rem)] h-0.5 bg-[#d9400e]"></span>
                 )}
               </a>
             );
