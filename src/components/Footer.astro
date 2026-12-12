@@ -1,0 +1,31 @@
+---
+import { links } from './links';
+---
+<footer class="mt-16 md:mt-24 bg-[#101f35] text-[#fff7ed]">
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+		<div class="grid gap-8 md:grid-cols-[2fr_1fr_1fr]">
+			<div>
+				<a class="font-display font-black text-4xl md:text-5xl tracking-tight" href="/">Donut Cove<span>.</span></a>
+				<p class="mt-4 text-slate-200">Software development. Human delight.<br />Based in Minneapolis, serving clients nationwide.</p>
+			</div>
+			<nav aria-label="Footer" class="flex flex-col items-start gap-2">
+				<h2>Explore</h2>
+				{links.slice(1).map(({ href, label }) => <a href={href}>{label}</a>)}
+			</nav>
+			<div class="flex flex-col items-start gap-3">
+				<h2>Connect</h2>
+				<a href="mailto:info@donutcove.com">info@donutcove.com</a>
+				<a href="/contact" class="font-bold"><span>Start a project ↗</span></a>
+			</div>
+		</div>
+		<div class="flex flex-wrap justify-between gap-3 text-xs sm:text-sm mt-10 pt-6 border-t border-white/25">
+			<p>© {new Date().getFullYear()} Donut Cove Consulting</p>
+			<p>EST. 2024</p>
+		</div>
+	</div>
+</footer>
+<style>
+	h2 { @apply uppercase font-bold tracking-widest text-xs mb-2; }
+	h2, span { color: #ffad8c; }
+	a:hover { text-decoration: underline; text-underline-offset: .25em; }
+</style>

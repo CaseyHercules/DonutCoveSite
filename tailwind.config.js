@@ -61,8 +61,8 @@ export default {
         'tech-border': '#E2E8F0', // Slate 200
       },
       fontFamily: {
-        'sans': ['Inter', 'system-ui', 'sans-serif'],
-        'display': ['Fraunces', 'Playfair Display', 'serif'], // Characterful Serif
+        'sans': ['Inter Variable', 'system-ui', 'sans-serif'],
+        'display': ['Fraunces Variable', 'Playfair Display', 'serif'], // Characterful Serif
         'mono': ['JetBrains Mono', 'monospace'],
       },
       boxShadow: {

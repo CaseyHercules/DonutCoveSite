@@ -1,0 +1,62 @@
+---
+import {
+	siStripe, siQuickbooks, siShopify, siSlack, siMicrosoftexcel, siSalesforce,
+	siHubspot, siZapier, siAirtable, siNotion, siGoogle, siMicrosoft, siAmazonaws,
+	siMicrosoftazure, siPostgresql, siMongodb, siGithub, siJira, siAsana,
+} from 'simple-icons';
+
+const tools = [
+	siStripe, siQuickbooks, siShopify, siSlack, { ...siMicrosoftexcel, title: 'Excel' }, siSalesforce,
+	siHubspot, siZapier, siAirtable, siNotion, { ...siGoogle, title: 'Google Workspace' },
+	{ ...siMicrosoft, title: 'Microsoft 365' }, { ...siAmazonaws, title: 'AWS' },
+	siMicrosoftazure, siPostgresql, siMongodb, siGithub, siJira, siAsana,
+];
+---
+
+<section class="mt-8 sm:mt-12 border-t border-ink/20 pt-7">
+	<h2 id="integration-heading" class="eyebrow mb-6">We integrate with</h2>
+	<div class="rail" tabindex="0" role="region" aria-labelledby="integration-heading">
+		{[false, true].map(copy => (
+			<ul aria-hidden={copy ? 'true' : undefined}>
+				{tools.map(tool => (
+					<li>
+						<svg viewBox="0 0 24 24" class="w-8 h-8 fill-current" aria-hidden="true"><path d={tool.path} /></svg>
+						{tool.title}
+					</li>
+				))}
+			</ul>
+		))}
+	</div>
+</section>
+
+<style>
+	.rail { display: flex; overflow: clip; color: #49566a; }
+	ul {
+		display: flex;
+		flex: none;
+		animation: slide 80s linear infinite;
+	}
+	li {
+		@apply flex items-center gap-2 font-bold tracking-tight text-xl md:text-2xl;
+		padding-right: clamp(2.5rem, 5vw, 5rem);
+	}
+	@keyframes slide { to { transform: translateX(-100%); } }
+	.rail:hover ul { animation-play-state: paused; }
+	.rail:focus { overflow-x: auto; }
+	.rail:focus ul { animation: none; }
+	.rail:focus ul[aria-hidden] { display: none; }
+	@media (prefers-reduced-motion: reduce) {
+		ul[aria-hidden] { display: none; }
+		.rail { overflow-x: auto; padding-block: .75rem; }
+		ul { animation: none; }
+	}
+</style>
+
+<script>
+	// Swiping a scrollable region doesn't automatically give it keyboard focus.
+	document.addEventListener('pointerdown', event => {
+		if (event.pointerType === 'touch' && event.target instanceof Element) {
+			event.target.closest<HTMLElement>('[aria-labelledby="integration-heading"]')?.focus({ preventScroll: true });
+		}
+	});
+</script>

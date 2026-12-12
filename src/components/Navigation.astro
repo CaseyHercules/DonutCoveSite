@@ -1,44 +1,32 @@
 ---
-// Navigation component - Playful Studio Redesign
-import MobileMenu from './MobileMenu.tsx';
+import MobileMenu from './MobileMenu';
+import { links } from './links';
+
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
-<nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 transition-colors duration-300" id="main-nav" transition:persist>
+<nav id="main-nav" aria-label="Main" class="fixed inset-x-0 top-0 z-50 bg-[#fffefa]/95 backdrop-blur-md border-b border-ink/10">
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-		<!-- Logo -->
-		<a href="/" class="group flex items-center gap-2">
-			<span class="font-display font-black text-2xl tracking-tight text-slate-900 group-hover:text-coral transition-colors">
-				Donut Cove.
-			</span>
+		<a href="/" class="font-display font-black text-2xl lg:text-3xl tracking-tight">
+			Donut Cove<span class="text-[#d9400e]">.</span>
 		</a>
-		
-		<!-- Desktop Navigation -->
 		<div class="hidden lg:flex items-center gap-8">
-			<a href="/" class="nav-link">Home</a>
-			<a href="/about" class="nav-link">About</a>
-			<a href="/services" class="nav-link">Services</a>
-			<a href="/case-studies" class="nav-link">Testimonials</a>
-			<a href="/contact" class="px-6 py-2 bg-coral-vibrant text-white font-bold text-sm rounded-full hover:bg-coral hover:shadow-lg hover:shadow-coral/20 transition-all duration-200">
-				Contact
-			</a>
+			{links.map(({ href, label }) => (
+				<a href={href} aria-current={current === href ? 'page' : undefined} class="nav-link">{label}</a>
+			))}
+			<a href="/contact" class="button" aria-current={current === '/contact' ? 'page' : undefined}>Contact</a>
 		</div>
-		
-		<!-- Mobile Menu (Preact Island) -->
 		<MobileMenu client:load />
 	</div>
 </nav>
 
 <style>
 	.nav-link {
-		@apply text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors relative;
+		@apply text-sm font-bold text-slate-600 py-3 border-b-2 border-transparent transition-colors;
 	}
-
-	.nav-link::after {
-		content: '';
-		@apply absolute -bottom-1 left-0 w-0 h-0.5 bg-coral transition-all duration-300 rounded-full;
+	.nav-link:hover, .nav-link[aria-current] {
+		color: #b8360c;
+		border-color: #d9400e;
 	}
-
-	.nav-link:hover::after {
-		@apply w-full;
-	}
+	.button { font-size: .9375rem; padding: .75rem 1.6rem; }
 </style>
